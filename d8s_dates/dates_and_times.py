@@ -1,5 +1,6 @@
 """Democritus functions for working with dates and times in Python."""
 
+import calendar
 import datetime
 import functools
 import re
@@ -516,6 +517,18 @@ def age(date_of_birth: DateOrString, as_of: Optional[DateOrString] = None):
         return as_of.year - date_of_birth.year - 1  # type: ignore
     else:
         return as_of.year - date_of_birth.year  # type: ignore
+
+
+@date_parse_first_argument
+def half_birthday(date_of_birth: datetime.date) -> datetime.datetime:
+    """Return the half-birthday following a date, datetime, or parseable string.
+
+    Add 182.5 days for a common birth year or 183 days for a leap year.
+    Dates without a time start at midnight.
+    """
+    if not isinstance(date_of_birth, datetime.datetime):
+        date_of_birth = datetime.datetime.combine(date_of_birth, datetime.time())
+    return date_of_birth + datetime.timedelta(days=183 if calendar.isleap(date_of_birth.year) else 182.5)
 
 
 @date_parse_first_argument

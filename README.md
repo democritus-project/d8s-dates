@@ -204,6 +204,15 @@ Once imported, you can use any of the functions listed below.
         """converts a given HH:MM time string to float"""
     ```
 
+  - ```python
+    def half_birthday(date_of_birth: datetime.date) -> datetime.datetime:
+        """Return the half-birthday following a date, datetime, or parseable string.
+
+        Add 182.5 days for a common birth year or 183 days for a leap year.
+        Dates without a time start at midnight.
+        """
+    ```
+
 ## Development
 
 👋 &nbsp;If you want to get involved in this project, we have some short, helpful guides below:

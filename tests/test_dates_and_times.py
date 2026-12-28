@@ -32,6 +32,7 @@ from d8s_dates import (
     epoch_time_now,
     epoch_time_standardization,
     epoch_to_date,
+    half_birthday,
     is_date,
     time_after,
     time_as_float,
@@ -94,6 +95,20 @@ def test_date_range_days__docs_1(start_date, end_date, expected_length):
 )
 def test_age_docs_1(date_of_birth, as_of, expected_age):
     assert age(date_of_birth, as_of=as_of) == expected_age
+
+
+@pytest.mark.parametrize(
+    "date_of_birth,expected",
+    [
+        ("2022-08-31", datetime.datetime(2023, 3, 1, 12)),
+        ("2023-08-31", datetime.datetime(2024, 2, 29, 12)),
+        (datetime.date(2023, 1, 1), datetime.datetime(2023, 7, 2, 12)),
+        (datetime.date(2024, 2, 29), datetime.datetime(2024, 8, 30)),
+        (datetime.datetime(2023, 1, 1, 18, 30), datetime.datetime(2023, 7, 3, 6, 30)),
+    ],
+)
+def test_half_birthday(date_of_birth, expected):
+    assert half_birthday(date_of_birth) == expected
 
 
 @pytest.mark.parametrize(
