@@ -654,3 +654,12 @@ def test_time_as_float_1():
     assert time_as_float("12:15") == 12.25
     assert time_as_float("12:30") == 12.5
     assert time_as_float("12:45") == 12.75
+
+
+@pytest.mark.parametrize(
+    "bad_time",
+    ["abc", "a:b", "12", "12:30:45", "", "24:00", "12:60", "-1:30", "12:-30"],
+)
+def test_time_as_float_invalid_input(bad_time):
+    with pytest.raises(ValueError):
+        time_as_float(bad_time)

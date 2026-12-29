@@ -476,7 +476,7 @@ def time_as_float(time_string: str) -> float:
         message = f"Invalid time string, ensure that the argument is in HH:MM format. Provided value: {time_string}"
         raise ValueError(message) from e
     else:
-        if hours > 23 or minutes > 59:
+        if hours < 0 or hours > 23 or minutes < 0 or minutes > 59:
             message = f"Invalid time string, should be between 00:00 and 23:59. Provided value: {time_string}"
             raise ValueError(message)
 
